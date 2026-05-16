@@ -82,10 +82,15 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.noImplementada();
     }
 
+    //04- Listar mercaderias por id ascendente
     @Override
     public Retorno listarMercaderiasPorIdAscendente() {
-        return Retorno.noImplementada();
+
+        return Retorno.ok(mercaderiasXId.aplanarAscendente().serializar("|"));
+
     }
+
+
 
     @Override
     public Retorno listarMercaderiasPorIdDescendente() {
