@@ -39,23 +39,23 @@ public class Test02RegistrarMercaderia {
 
 
         retorno = s.registrarMercaderia(null, "XX-001-XXX123", "Descripción 1", false, Categoria.OTROS);
-        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+        assertEquals(Retorno.Resultado.ERROR_1, retorno.getResultado());
 
         retorno = s.registrarMercaderia("COD01", null, "Descripción 1", false, Categoria.OTROS);
-        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+        assertEquals(Retorno.Resultado.ERROR_1, retorno.getResultado());
 
         retorno = s.registrarMercaderia("COD01", "XX-001-XXX123", null, false, Categoria.OTROS);
-        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+        assertEquals(Retorno.Resultado.ERROR_1, retorno.getResultado());
 
 
         retorno = s.registrarMercaderia("  ", "XX-001-XXX123", "Descripción 1", false, Categoria.OTROS);
-        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+        assertEquals(Retorno.Resultado.ERROR_1, retorno.getResultado());
 
         retorno = s.registrarMercaderia("COD01", "   ", "Descripción 1", false, Categoria.OTROS);
-        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+        assertEquals(Retorno.Resultado.ERROR_1, retorno.getResultado());
 
         retorno = s.registrarMercaderia("COD01", "XX-001-XXX123", "   ", false, Categoria.OTROS);
-        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+        assertEquals(Retorno.Resultado.ERROR_1, retorno.getResultado());
     }
 
     @Test
@@ -80,6 +80,16 @@ public class Test02RegistrarMercaderia {
         assertEquals(Retorno.Resultado.ERROR_2, retorno.getResultado());
 
 
+        retorno = s.registrarMercaderia("COD01", "XX-A01-123456", "Descripción 1", false, Categoria.OTROS);
+        assertEquals(Retorno.Resultado.ERROR_2, retorno.getResultado());
+
+        retorno = s.registrarMercaderia("COD01", "XX-0B1-XXXXXX", "Descripción 1", false, Categoria.OTROS);
+        assertEquals(Retorno.Resultado.ERROR_2, retorno.getResultado());
+
+        retorno = s.registrarMercaderia("COD01", "XX-001-XXX_23", "Descripción 1", false, Categoria.OTROS);
+        assertEquals(Retorno.Resultado.ERROR_2, retorno.getResultado());
+
+
         retorno = s.registrarMercaderia("COD01", "XX-001-XX111X123", "Descripción 1", false, Categoria.OTROS);
         assertEquals(Retorno.Resultado.ERROR_2, retorno.getResultado());
 
@@ -94,14 +104,14 @@ public class Test02RegistrarMercaderia {
     void registrarMercaderiaError3() {
         s.registrarMercaderia("COD01", "XX-001-XXX234", "Descripción 1", false, Categoria.OTROS);
         retorno = s.registrarMercaderia("COD01", "XX-001-XXX123", "Descripción 1", false, Categoria.OTROS);
-        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+        assertEquals(Retorno.Resultado.ERROR_3, retorno.getResultado());
     }
 
     @Test
     void registrarMercaderiaError4() {
         s.registrarMercaderia("COD01", "XX-001-XXX123", "Descripción 1", false, Categoria.OTROS);
         retorno = s.registrarMercaderia("COD02", "XX-001-XXX123", "Descripción 1", false, Categoria.OTROS);
-        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+        assertEquals(Retorno.Resultado.ERROR_4, retorno.getResultado());
     }
 
 }
