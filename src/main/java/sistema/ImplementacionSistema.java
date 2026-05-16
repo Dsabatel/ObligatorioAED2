@@ -1,12 +1,26 @@
 package sistema;
-
+import dominio.*;
 import interfaz.*;
+import tads.*;
 
 public class ImplementacionSistema implements Sistema  {
+    // Estructuras
+    ABB<Mercaderia> mercaderiasXId;
+    ABB<WrapperMercaderia> mercaderiasXCodigo;
+    ABB<Mercaderia>[] mercaderiasXCategoria;
 
     @Override
     public Retorno inicializarSistema(int maxCentros) {
-        return Retorno.noImplementada();
+        if(maxCentros <= 3){
+            return Retorno.error1("maxCentros debe ser mayor que 3.");
+        }
+        mercaderiasXId = new ABBImpl<>();
+        mercaderiasXCodigo = new ABBImpl<>();
+        mercaderiasXCategoria = (ABB<Mercaderia>[]) new ABB[5];
+        for (int i = 0; i < 5; i++) {
+            mercaderiasXCategoria[i] = new ABBImpl<>();
+        }
+        return Retorno.ok();
     }
 
     @Override
