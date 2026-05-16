@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         }
 
         @Test
-        public void listarMercaderiasPorIdAscendenteOk() {
+        public void listarMercaderiasPorIdDescendenteOk() {
             // 3. Ejecutamos la funcionalidad
             Retorno retorno = s.listarMercaderiasPorIdDescendente();
 

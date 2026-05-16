@@ -98,9 +98,24 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.ok(mercaderiasXId.aplanarDescendente().serializar("|"));
     }
 
+    //06- Buscar mercaderia por código
     @Override
     public Retorno buscarMercaderiaPorCodigo(String codigo) {
-        return Retorno.noImplementada();
+
+        if(!parametrosValidos(codigo)){
+
+            return Retorno.error1("Parámetro inválido");
+        }
+
+        Mercaderia mDummy = new Mercaderia(null, codigo, null, false, null);
+        WrapperMercaderia wm = new WrapperMercaderia(mDummy);
+        ResultadoBusquedaABB<WrapperMercaderia> resultado = mercaderiasXCodigo.buscar(wm);
+        if (resultado.getElemento() == null) {
+            return Retorno.error2("No existe una mercadería con ese código");
+        }
+        return Retorno.ok(resultado.getCantidadVisitados(), resultado.getElemento().getMercaderia().toString());
+
+
     }
 
     @Override
