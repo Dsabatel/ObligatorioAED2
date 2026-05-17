@@ -142,9 +142,15 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.ok(resp.toString());
     }
 
+    //08- Listar mercaderias por categoria
     @Override
     public Retorno listarMercaderiasPorCategoria(Categoria unaCategoria) {
-        return Retorno.noImplementada();
+
+        //Obtengo el abb de mercaderias de la categoría del array
+        ABBImpl<Mercaderia> abbMercDeCat= (ABBImpl<Mercaderia>) mercaderiasXCategoria[unaCategoria.getIndice()];
+
+       return Retorno.ok(abbMercDeCat.aplanarAscendente().serializar("|"));
+
     }
 
     @Override
