@@ -4,6 +4,8 @@ import dominio.*;
 import interfaz.*;
 import tads.*;
 
+import java.util.Iterator;
+
 public class ImplementacionSistema implements Sistema {
     // Estructuras
     ABB<Mercaderia> mercaderiasXId;
@@ -115,12 +117,29 @@ public class ImplementacionSistema implements Sistema {
         }
         return Retorno.ok(resultado.getCantidadVisitados(), resultado.getElemento().getMercaderia().toString());
 
-
     }
-
+    //07- Listar mercaderias por código asc
     @Override
     public Retorno listarMercaderiasPorCodigoAscendente() {
-        return Retorno.noImplementada();
+
+        Lista<WrapperMercaderia> listaWrappers= mercaderiasXCodigo.aplanarAscendente();
+
+        //Uso iterator para recorrer la lista de wrappers y armar el string de mercaderias
+        Iterator<WrapperMercaderia> it = listaWrappers.iterator();
+
+        StringBuilder resp = new StringBuilder();
+
+        while (it.hasNext()) {
+            resp.append(it.next().getMercaderia().toString());
+            resp.append("|");
+        }
+        //Elimino el último separador, si hay mercaderías
+        if(resp.length()>0) {
+           resp.deleteCharAt(resp.length() - 1);
+        }
+
+        //Retorno un string
+        return Retorno.ok(resp.toString());
     }
 
     @Override
