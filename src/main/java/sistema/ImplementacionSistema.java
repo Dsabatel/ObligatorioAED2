@@ -32,10 +32,10 @@ public class ImplementacionSistema implements Sistema {
         if (!codigoValido(codigo)) {
             return Retorno.error2("Formato de código inválido");
         }
-        if (buscarMercaderiaConId(id) != null) {
+        if (buscarMercaderiaConId(id).getElemento() != null) {
             return Retorno.error3("Ya existe una mercadería con este identificador.");
         }
-        if (buscarMercaderiaConCodigo(codigo) != null) {
+        if (buscarMercaderiaConCodigo(codigo).getElemento() != null) {
             return Retorno.error4("Ya existe una mercadería con este código.");
         }
         agregarMercaderiaAEstructuras(id, codigo, descripcion, fragil, categoria);
@@ -50,18 +50,15 @@ public class ImplementacionSistema implements Sistema {
         mercaderiasXCategoria[m.getCategoria().getIndice()].insertar(m);
     }
 
-    private Mercaderia buscarMercaderiaConCodigo(String codigo) {
+    private ResultadoBusquedaABB<WrapperMercaderia> buscarMercaderiaConCodigo(String codigo) {
         Mercaderia m = new Mercaderia(null, codigo, null, false, null);
         WrapperMercaderia wm = new WrapperMercaderia(m);
-        ResultadoBusquedaABB<WrapperMercaderia> resultado = mercaderiasXCodigo.buscar(wm);
-        if (resultado.getElemento() == null) return null;
-        return resultado.getElemento().getMercaderia();
+        return mercaderiasXCodigo.buscar(wm);
     }
 
-    private Mercaderia buscarMercaderiaConId(String id) {
+    private ResultadoBusquedaABB<Mercaderia> buscarMercaderiaConId(String id) {
         Mercaderia m = new Mercaderia(id, null, null, false, null);
-        ResultadoBusquedaABB<Mercaderia> resultado = mercaderiasXId.buscar(m);
-        return resultado.getElemento();
+        return mercaderiasXId.buscar(m);
     }
 
     private boolean codigoValido(String codigo) {
@@ -107,14 +104,12 @@ public class ImplementacionSistema implements Sistema {
             return Retorno.error1("Parámetro inválido");
         }
 
-        Mercaderia mDummy = new Mercaderia(null, codigo, null, false, null);
-        WrapperMercaderia wm = new WrapperMercaderia(mDummy);
-        ResultadoBusquedaABB<WrapperMercaderia> resultado = mercaderiasXCodigo.buscar(wm);
+        ResultadoBusquedaABB<WrapperMercaderia> resultado = this.buscarMercaderiaConCodigo(codigo);
         if (resultado.getElemento() == null) {
             return Retorno.error2("No existe una mercadería con ese código");
         }
+        //TODO: Al crear el toString en WrapperMercaderia, sacar getMercaderia() del retorno.
         return Retorno.ok(resultado.getCantidadVisitados(), resultado.getElemento().getMercaderia().toString());
-
 
     }
 
