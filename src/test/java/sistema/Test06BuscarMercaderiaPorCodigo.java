@@ -62,4 +62,19 @@ public class Test06BuscarMercaderiaPorCodigo {
         // Debe retornar ERROR_2
         assertEquals(Retorno.Resultado.ERROR_2, retorno.getResultado());
     }
+
+
+    @Test
+    public void buscarMercaderiaPorCodigoVacioOrNull() {
+        // Debe retornar ERROR_1 en ambos casos
+
+        // Código vacio
+        Retorno retornoVacio = s.buscarMercaderiaPorCodigo("");
+        assertEquals(Retorno.Resultado.ERROR_1, retornoVacio.getResultado());
+
+        //Código null
+        Retorno retornoNull= s.buscarMercaderiaPorCodigo(null);
+        assertEquals(Retorno.Resultado.ERROR_1, retornoNull.getResultado());
+
+    }
 }
