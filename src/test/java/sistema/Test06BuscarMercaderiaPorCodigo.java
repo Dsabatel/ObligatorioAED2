@@ -1,6 +1,5 @@
 package sistema;
 
-import dominio.Mercaderia;
 import interfaz.Categoria;
 import interfaz.Retorno;
 import interfaz.Sistema;
@@ -17,7 +16,7 @@ public class Test06BuscarMercaderiaPorCodigo {
         s = new ImplementacionSistema();
         s.inicializarSistema(10);
 
-        // Registramos dos mercaderías con códigos válidos
+        // Registramos tres mercaderías con códigos válidos
         s.registrarMercaderia("01", "AA-001-AAAAAA", "Alfajores", false, Categoria.ALIMENTOS);
         s.registrarMercaderia("02", "BB-002-BBBBBB", "Televisor", true, Categoria.ELECTRONICA);
         s.registrarMercaderia("03", "CC-003-CCCCCC", "Mesa de Trabajo", false, Categoria.OTROS);
