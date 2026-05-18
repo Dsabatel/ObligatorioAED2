@@ -10,6 +10,7 @@ public class ImplementacionSistema implements Sistema {
     ABB<WrapperMercaderia> mercaderiasXCodigo;
     ABB<Mercaderia>[] mercaderiasXCategoria;
 
+    //01- Inicializar sistema
     @Override
     public Retorno inicializarSistema(int maxCentros) {
         if (maxCentros <= 3) {
@@ -24,6 +25,7 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.ok();
     }
 
+    //02- Registrar mercadería
     @Override
     public Retorno registrarMercaderia(String id, String codigo, String descripcion, boolean fragil, Categoria categoria) {
         if (!parametrosValidos(id, codigo, descripcion) || categoria == null) {
@@ -74,9 +76,17 @@ public class ImplementacionSistema implements Sistema {
         return true;
     }
 
+    //03- Buscar mercadería por ID
     @Override
     public Retorno buscarMercaderiaPorId(String id) {
-        return Retorno.noImplementada();
+        if(!parametrosValidos(id)){
+            return Retorno.error1("Parámetro inválido");
+        }
+        ResultadoBusquedaABB<Mercaderia> resultado = this.buscarMercaderiaConId(id);
+        if (resultado.getElemento() == null) {
+            return Retorno.error2("No existe una mercadería con ese ID");
+        }
+        return Retorno.ok(resultado.getCantidadVisitados(), resultado.getElemento().toString());
     }
 
     //04- Listar mercaderias por id ascendente
@@ -88,7 +98,6 @@ public class ImplementacionSistema implements Sistema {
     }
 
     //05- Listar mercaderias por id descendente
-
     @Override
     public Retorno listarMercaderiasPorIdDescendente() {
 
