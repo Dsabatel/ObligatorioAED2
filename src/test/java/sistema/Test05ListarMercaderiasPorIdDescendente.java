@@ -26,10 +26,10 @@ public class Test05ListarMercaderiasPorIdDescendente {
 
     }
 
-    @Test
-    public void listarMercaderiasPorIdDescendenteOk() {
-        // 3. Ejecutamos la funcionalidad
-        Retorno retorno = s.listarMercaderiasPorIdDescendente();
+        @Test
+        public void listarMercaderiasPorIdDescendenteOk() {
+            // 3. Ejecutamos la funcionalidad
+            Retorno retorno = s.listarMercaderiasPorIdDescendente();
 
         // 4. Verificamos que devuelva OK
         assertEquals(Retorno.Resultado.OK, retorno.getResultado());
