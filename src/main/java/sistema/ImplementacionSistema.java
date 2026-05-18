@@ -4,6 +4,8 @@ import dominio.*;
 import interfaz.*;
 import tads.*;
 
+import java.util.Iterator;
+
 public class ImplementacionSistema implements Sistema {
     // Estructuras
     ABB<Mercaderia> mercaderiasXId;
@@ -115,12 +117,12 @@ public class ImplementacionSistema implements Sistema {
         }
         return Retorno.ok(resultado.getCantidadVisitados(), resultado.getElemento().getMercaderia().toString());
 
-
     }
-
+    //07- Listar mercaderias por código asc
     @Override
     public Retorno listarMercaderiasPorCodigoAscendente() {
-        return Retorno.noImplementada();
+
+        return Retorno.ok(mercaderiasXCodigo.aplanarAscendente().serializar("|"));
     }
 
     @Override

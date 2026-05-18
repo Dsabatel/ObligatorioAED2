@@ -97,6 +97,8 @@ public class ListaImp<T> implements Lista<T> {
         };
     }
 
+
+
     protected class Nodo<T> {
 
         private T dato;
@@ -118,6 +120,7 @@ public class ListaImp<T> implements Lista<T> {
         public Nodo<T> getSig() {
             return sig;
         }
+
 
         public void setSig(Nodo<T> sig) {
             this.sig = sig;
