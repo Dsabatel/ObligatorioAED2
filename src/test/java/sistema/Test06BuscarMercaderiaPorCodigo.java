@@ -1,6 +1,5 @@
 package sistema;
 
-import dominio.Mercaderia;
 import interfaz.Categoria;
 import interfaz.Retorno;
 import interfaz.Sistema;
