@@ -147,7 +147,7 @@ public class ImplementacionSistema implements Sistema {
     public Retorno listarMercaderiasPorCategoria(Categoria unaCategoria) {
 
         //Obtengo el abb de mercaderias de la categoría del array
-        ABBImpl<Mercaderia> abbMercDeCat= (ABBImpl<Mercaderia>) mercaderiasXCategoria[unaCategoria.getIndice()];
+        ABB<Mercaderia> abbMercDeCat= mercaderiasXCategoria[unaCategoria.getIndice()];
 
        return Retorno.ok(abbMercDeCat.aplanarAscendente().serializar("|"));
 
