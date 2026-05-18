@@ -7,10 +7,6 @@ public class ListaImp<T> implements Lista<T> {
     protected Nodo<T> inicio;
     protected int cantidad;
 
-    public Nodo<T> getInicio() {
-        return inicio;
-    }
-
     @Override
     public void agregar(T dato) {
         inicio = new Nodo<>(dato, inicio);

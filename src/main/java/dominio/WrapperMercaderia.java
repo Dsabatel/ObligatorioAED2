@@ -31,4 +31,9 @@ public class WrapperMercaderia implements Comparable<WrapperMercaderia>{
     public int hashCode() {
         return Objects.hashCode(mercaderia.getCodigo());
     }
+
+    @Override
+    public String toString() {
+        return mercaderia.toString();
+    }
 }
