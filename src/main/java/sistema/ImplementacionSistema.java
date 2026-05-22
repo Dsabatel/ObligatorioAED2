@@ -119,8 +119,7 @@ public class ImplementacionSistema implements Sistema {
         if (resultado.getElemento() == null) {
             return Retorno.error2("No existe una mercadería con ese código");
         }
-        //TODO: Al crear el toString en WrapperMercaderia, sacar getMercaderia() del retorno.
-        return Retorno.ok(resultado.getCantidadVisitados(), resultado.getElemento().getMercaderia().toString());
+        return Retorno.ok(resultado.getCantidadVisitados(), resultado.getElemento().toString());
 
     }
     //07- Listar mercaderias por código asc
