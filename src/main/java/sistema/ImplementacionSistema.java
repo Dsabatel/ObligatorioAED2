@@ -11,6 +11,7 @@ public class ImplementacionSistema implements Sistema {
     ABB<Mercaderia> mercaderiasXId;
     ABB<WrapperMercaderia> mercaderiasXCodigo;
     ABB<Mercaderia>[] mercaderiasXCategoria;
+    GrafoCentroLogistico grafoCentroLogistico;
 
     //01- Inicializar sistema
     @Override
@@ -24,6 +25,7 @@ public class ImplementacionSistema implements Sistema {
         for (int i = 0; i < 5; i++) {
             mercaderiasXCategoria[i] = new ABBImpl<>();
         }
+        grafoCentroLogistico = new GrafoCentroLogisticoImpl(maxCentros, true);
         return Retorno.ok();
     }
 
