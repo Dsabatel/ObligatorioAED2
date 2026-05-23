@@ -149,7 +149,7 @@ public class ImplementacionSistema implements Sistema {
             return Retorno.error1("No se admiten más centros logísticos.");
         }
         if(!parametrosValidos(codigo, nombre, departamento, direccion)) {
-            return Retorno.error2("Parámetros incorrectos.");
+            return Retorno.error2("Parámetros inválidos.");
         }
         if(grafoCentroLogistico.existeCentroLogistico(codigo)) {
             return Retorno.error3("Ya existe un centro logístico con ese código.");
@@ -163,9 +163,29 @@ public class ImplementacionSistema implements Sistema {
         grafoCentroLogistico.agregarCentroLogistico(cl);
     }
 
+    //10- Registrar conexión
     @Override
     public Retorno registrarConexion(String codigoOrigen, String codigoDestino, int distancia, int tiempo) {
-        return Retorno.noImplementada();
+        if(!parametrosValidos(codigoOrigen, codigoDestino)) {
+            return Retorno.error1("Parámetros inválidos.");
+        }
+        if(!grafoCentroLogistico.existeCentroLogistico(codigoOrigen)) {
+            return Retorno.error2("No existe centro logístico de origen.");
+        }
+        if(!grafoCentroLogistico.existeCentroLogistico(codigoDestino)) {
+            return Retorno.error3("No existe centro logístico de destino.");
+        }
+        if(distancia <= 0) {
+            return Retorno.error4("Distancia inválida.");
+        }
+        if(tiempo <= 0) {
+            return Retorno.error5("Tiempo inválido.");
+        }
+        if(grafoCentroLogistico.existeConexion(codigoOrigen, codigoDestino)) {
+            return Retorno.error6("Ya existe una conexión.");
+        }
+        grafoCentroLogistico.agregarConexion(codigoOrigen, codigoDestino, distancia, tiempo);
+        return Retorno.ok();
     }
 
     @Override
