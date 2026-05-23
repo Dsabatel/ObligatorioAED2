@@ -1,0 +1,19 @@
+package tads;
+
+import dominio.CentroLogistico;
+
+public interface GrafoCentroLogistico {
+
+    boolean esLleno();
+
+    boolean esVacio();
+
+    void agregarCentroLogistico(CentroLogistico centro);
+
+    boolean existeCentroLogistico(String codigo);
+
+    void agregarConexion(String codigoOrigen, String codigoDestino, int distancia, int tiempo);
+
+    boolean existeConexion(String codigoOrigen, String codigoDestino);
+
+}
