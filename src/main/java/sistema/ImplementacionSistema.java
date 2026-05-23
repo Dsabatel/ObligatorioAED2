@@ -33,10 +33,10 @@ public class ImplementacionSistema implements Sistema {
     @Override
     public Retorno registrarMercaderia(String id, String codigo, String descripcion, boolean fragil, Categoria categoria) {
         if (!parametrosValidos(id, codigo, descripcion) || categoria == null) {
-            return Retorno.error1("Parámetro inválido");
+            return Retorno.error1("Parámetro inválido.");
         }
         if (!codigoValido(codigo)) {
-            return Retorno.error2("Formato de código inválido");
+            return Retorno.error2("Formato de código inválido.");
         }
         if (buscarMercaderiaConId(id).getElemento() != null) {
             return Retorno.error3("Ya existe una mercadería con este identificador.");
@@ -84,11 +84,11 @@ public class ImplementacionSistema implements Sistema {
     @Override
     public Retorno buscarMercaderiaPorId(String id) {
         if(!parametrosValidos(id)){
-            return Retorno.error1("Parámetro inválido");
+            return Retorno.error1("Parámetro inválido.");
         }
         ResultadoBusquedaABB<Mercaderia> resultado = this.buscarMercaderiaConId(id);
         if (resultado.getElemento() == null) {
-            return Retorno.error2("No existe una mercadería con ese ID");
+            return Retorno.error2("No existe una mercadería con ese ID.");
         }
         return Retorno.ok(resultado.getCantidadVisitados(), resultado.getElemento().toString());
     }
@@ -114,12 +114,12 @@ public class ImplementacionSistema implements Sistema {
 
         if(!parametrosValidos(codigo)){
 
-            return Retorno.error1("Parámetro inválido");
+            return Retorno.error1("Parámetro inválido.");
         }
 
         ResultadoBusquedaABB<WrapperMercaderia> resultado = this.buscarMercaderiaConCodigo(codigo);
         if (resultado.getElemento() == null) {
-            return Retorno.error2("No existe una mercadería con ese código");
+            return Retorno.error2("No existe una mercadería con ese código.");
         }
         return Retorno.ok(resultado.getCantidadVisitados(), resultado.getElemento().toString());
 
@@ -142,9 +142,25 @@ public class ImplementacionSistema implements Sistema {
 
     }
 
+    //09- Registrar centro logístico
     @Override
     public Retorno registrarCentroLogistico(String codigo, String nombre, String departamento, String direccion) {
-        return Retorno.noImplementada();
+        if(grafoCentroLogistico.esLleno()) {
+            return Retorno.error1("No se admiten más centros logísticos.");
+        }
+        if(!parametrosValidos(codigo, nombre, departamento, direccion)) {
+            return Retorno.error2("Parámetros incorrectos.");
+        }
+        if(grafoCentroLogistico.existeCentroLogistico(codigo)) {
+            return Retorno.error3("Ya existe un centro logístico con ese código.");
+        }
+        agregarCentroLogistico(codigo, nombre, departamento, direccion);
+        return Retorno.ok();
+    }
+
+    private void agregarCentroLogistico(String codigo, String nombre, String departamento, String direccion) {
+        CentroLogistico cl = new CentroLogistico(codigo, nombre, departamento, direccion);
+        grafoCentroLogistico.agregarCentroLogistico(cl);
     }
 
     @Override
