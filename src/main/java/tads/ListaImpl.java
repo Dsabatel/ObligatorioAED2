@@ -2,7 +2,7 @@ package tads;
 
 import java.util.Iterator;
 
-public class ListaImp<T> implements Lista<T> {
+public abstract class ListaImpl<T> implements Lista<T> {
 
     protected Nodo<T> inicio;
     protected int cantidad;
@@ -12,10 +12,7 @@ public class ListaImp<T> implements Lista<T> {
     }
 
     @Override
-    public void agregar(T dato) {
-        inicio = new Nodo<>(dato, inicio);
-        cantidad++;
-    }
+    public abstract void agregar(T dato);
 
     @Override
     public boolean esVacia() {
@@ -34,7 +31,7 @@ public class ListaImp<T> implements Lista<T> {
     }
 
     @Override
-    public T obtener(int indice) {
+    public T obtenerXIndice(int indice) {
         int cantAux = 0;
         Nodo<T> aux = inicio;
         while (cantAux < indice) {
@@ -45,28 +42,10 @@ public class ListaImp<T> implements Lista<T> {
     }
 
     @Override
-    public T obtener(Object dato) {
-        Nodo<T> aux = inicio;
-        while (aux != null) {
-            if (aux.getDato().equals(dato)) {
-                return aux.getDato();
-            }
-            aux = aux.getSig();
-        }
-        return null;
-    }
+    public abstract T obtener(Object dato);
 
     @Override
-    public boolean existe(Object dato) {
-        Nodo<T> aux = inicio;
-        while (aux != null) {
-            if (aux.getDato().equals(dato)) {
-                return true;
-            }
-            aux = aux.getSig();
-        }
-        return false;
-    }
+    public abstract boolean existe(Object dato);
 
     @Override
     public String serializar(String separador) {
