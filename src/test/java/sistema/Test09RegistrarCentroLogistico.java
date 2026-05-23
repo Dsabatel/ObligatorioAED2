@@ -24,7 +24,7 @@ public class Test09RegistrarCentroLogistico {
     }
 
     @Test
-    public void registrarCentroLogisticoError1() {
+    public void registrarCentroLogisticoYaHayMaxCentros() {
         s.registrarCentroLogistico("CL01", "Centro Norte", "Montevideo", "Av. Italia 1234");
         s.registrarCentroLogistico("CL02", "Centro Sur", "Canelones", "Ruta 1 km 20");
         s.registrarCentroLogistico("CL03", "Centro Este", "Maldonado", "Ruta 9 km 10");
@@ -34,7 +34,7 @@ public class Test09RegistrarCentroLogistico {
     }
 
     @Test
-    public void registrarCentroLogisticoError2() {
+    public void registrarCentroLogisticoParametrosVaciosONull() {
         Retorno retorno = s.registrarCentroLogistico("", "Centro Norte", "Montevideo", "Av. Italia 1234");
         assertEquals(Retorno.Resultado.ERROR_2, retorno.getResultado());
 
@@ -61,7 +61,7 @@ public class Test09RegistrarCentroLogistico {
     }
 
     @Test
-    public void registrarCentroLogisticoError3() {
+    public void registrarCentroLogisticoYaExisteCentroLogistico() {
         s.registrarCentroLogistico("CL01", "Centro Norte", "Montevideo", "Av. Italia 1234");
         Retorno retorno = s.registrarCentroLogistico("CL01", "Centro Sur", "Canelones", "Ruta 1 km 20");
         assertEquals(Retorno.Resultado.ERROR_3, retorno.getResultado());
