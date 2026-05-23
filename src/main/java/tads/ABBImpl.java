@@ -52,7 +52,7 @@ public class ABBImpl<T extends Comparable<T>> implements ABB<T> {
 
     @Override
     public Lista<T> aplanarAscendente() {
-        Lista<T> lista = new ListaImp<>();
+        Lista<T> lista = new ListaDesordenadaImpl<>();
         aplanarAscendente(raiz, lista);
         return lista;
     }
@@ -67,7 +67,7 @@ public class ABBImpl<T extends Comparable<T>> implements ABB<T> {
 
     @Override
     public Lista<T> aplanarDescendente() {
-        Lista<T> lista = new ListaImp<>();
+        Lista<T> lista = new ListaDesordenadaImpl<>();
         aplanarDescendente(raiz, lista);
         return lista;
     }

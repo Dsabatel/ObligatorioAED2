@@ -9,11 +9,11 @@ public interface Lista<T> extends Iterable<T>{
 
     void vaciar();
 
-    T obtener(int indice);
+    T obtenerXIndice(int indice);
 
-    T obtener(T dato);
+    T obtener(Object dato);
 
-    boolean existe(T dato);
+    boolean existe(Object dato);
 
     String serializar(String separador);
 }
