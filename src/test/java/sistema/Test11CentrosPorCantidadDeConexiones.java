@@ -35,7 +35,9 @@ public class Test11CentrosPorCantidadDeConexiones {
         Retorno retorno = s.redCentrosPorCantidadDeConexiones("CL01", 1);
         assertEquals(Retorno.Resultado.OK, retorno.getResultado());
 
-        String esperado = "CL02;Centro Norte;Canelones;Ruta 5|CL03;Centro Sur;Maldonado;Ruta 9";
+        String esperado = "CL01;Centro Central;Montevideo;Av. Italia|" +
+                "CL02;Centro Norte;Canelones;Ruta 5|" +
+                "CL03;Centro Sur;Maldonado;Ruta 9";
         assertEquals(esperado, retorno.getValorString());
     }
 
@@ -48,12 +50,15 @@ public class Test11CentrosPorCantidadDeConexiones {
         // CL01 -> CL05 (Nivel 1)
         s.registrarConexion("CL01", "CL05", 120, 100);
 
-        // Al pedir cantidad = 2, debe listar CL02, CL04 y CL05 ordenados por código:
-        // CL02 -> CL04 -> CL05
+        // Al pedir cantidad = 2, debe listar CL01, CL02, CL04 y CL05 ordenados por código.
+        // CL01 (nivel 0)-> CL02 CL05 (nivel 1)-> CL04 (nivel 2)
         Retorno retorno = s.redCentrosPorCantidadDeConexiones("CL01", 2);
         assertEquals(Retorno.Resultado.OK, retorno.getResultado());
 
-        String esperado = "CL02;Centro Norte;Canelones;Ruta 5|CL04;Centro Este;Rocha;Ruta 15|CL05;Centro Oeste;Colonia;Ruta 1";
+        String esperado = "CL01;Centro Central;Montevideo;Av. Italia|" +
+                "CL02;Centro Norte;Canelones;Ruta 5|" +
+                "CL04;Centro Este;Rocha;Ruta 15|" +
+                "CL05;Centro Oeste;Colonia;Ruta 1";
         assertEquals(esperado, retorno.getValorString());
     }
 
@@ -63,10 +68,35 @@ public class Test11CentrosPorCantidadDeConexiones {
         s.registrarConexion("CL01", "CL02", 20, 15);
 
         // Si la cantidad permitida es 0, no puede realizar ningún salto.
-        // El origen no se incluye a sí mismo, entonces el listado debe ser vacío "".
+        // Se incluye solo el origen.
         Retorno retorno = s.redCentrosPorCantidadDeConexiones("CL01", 0);
         assertEquals(Retorno.Resultado.OK, retorno.getResultado());
-        assertEquals("", retorno.getValorString());
+        assertEquals("CL01;Centro Central;Montevideo;Av. Italia", retorno.getValorString());
+    }
+
+    @Test
+    public void testCentrosPorCantidadDeConexionesOkSinSalidas() {
+        // CL05 está registrado pero no tiene ninguna arista saliente hacia otros nodos.
+        Retorno retorno = s.redCentrosPorCantidadDeConexiones("CL05", 5);
+        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+        assertEquals("CL05;Centro Oeste;Colonia;Ruta 1", retorno.getValorString());
+    }
+
+    @Test
+    public void testCentrosPorCantidadDeConexionesOkNoDuplicados() {
+        s.registrarConexion("CL01", "CL02", 20, 15);
+        s.registrarConexion("CL01", "CL03", 100, 90);
+        s.registrarConexion("CL02", "CL04", 85, 60);
+        s.registrarConexion("CL03", "CL04", 80, 55);
+
+        Retorno retorno = s.redCentrosPorCantidadDeConexiones("CL01", 2);
+        assertEquals(Retorno.Resultado.OK, retorno.getResultado());
+
+        String esperado = "CL01;Centro Central;Montevideo;Av. Italia|" +
+                "CL02;Centro Norte;Canelones;Ruta 5|" +
+                "CL03;Centro Sur;Maldonado;Ruta 9|" +
+                "CL04;Centro Este;Rocha;Ruta 15";
+        assertEquals(esperado, retorno.getValorString());
     }
 
     @Test

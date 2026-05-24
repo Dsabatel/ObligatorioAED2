@@ -68,7 +68,7 @@ public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
         return obtenerPos(codigo) != -1;
     }
 
-    // PRE: existeVertice(codigoOrigen) && existeVertice(codigoDestino) && !existeArista(codigoOrigen, codigoDestino)
+    // PRE: existeVertice(codigoOrigen) && existeVertice(codigoDestino) && !existeConexion(codigoOrigen, codigoDestino)
     public void agregarConexion(String codigoOrigen, String codigoDestino, int distancia, int tiempo) {
         int posOrigen = obtenerPos(codigoOrigen);
         int posDestino = obtenerPos(codigoDestino);
@@ -98,9 +98,7 @@ public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
             int pos = tupla.getPos();
             int nivel = tupla.getNivel();
 
-            if (pos != inicio) {
-                resultado.agregar(vertices[pos]);
-            }
+            resultado.agregar(vertices[pos]);
 
             if (nivel < cantidad) {
                 for (int j = 0; j < tope; j++) {
