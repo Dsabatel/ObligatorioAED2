@@ -84,4 +84,33 @@ public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
         return matAdy[posOrigen][posDestino].isExiste();
     }
 
+    public Lista<CentroLogistico> bfsPorCantidadDeConexiones(String codigoOrigen, int cantidad) {
+        int inicio = obtenerPos(codigoOrigen);
+        boolean[] visitados = new boolean[tope];
+        Lista<CentroLogistico> resultado = new ListaOrdenadaImpl<>();
+
+        Cola<TuplaBFS> cola = new ColaImpl<>();
+        cola.encolar(new TuplaBFS(inicio, 0));
+        visitados[inicio] = true;
+
+        while (!cola.esVacia()) {
+            TuplaBFS tupla = cola.desencolar();
+            int pos = tupla.getPos();
+            int nivel = tupla.getNivel();
+
+            if (pos != inicio) {
+                resultado.agregar(vertices[pos]);
+            }
+
+            if (nivel < cantidad) {
+                for (int j = 0; j < tope; j++) {
+                    if (matAdy[pos][j].isExiste() && !visitados[j]) {
+                        visitados[j] = true;
+                        cola.encolar(new TuplaBFS(j, nivel + 1));
+                    }
+                }
+            }
+        }
+        return resultado;
+    }
 }

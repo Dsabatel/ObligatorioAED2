@@ -16,4 +16,5 @@ public interface GrafoCentroLogistico {
 
     boolean existeConexion(String codigoOrigen, String codigoDestino);
 
+    Lista<CentroLogistico> bfsPorCantidadDeConexiones(String codigoOrigen, int cantidad);
 }
