@@ -1,6 +1,7 @@
 package tads;
 
 import dominio.CentroLogistico;
+import dominio.TuplaDijkstra;
 
 public interface GrafoCentroLogistico {
 
@@ -16,4 +17,5 @@ public interface GrafoCentroLogistico {
 
     boolean existeConexion(String codigoOrigen, String codigoDestino);
 
+    TuplaDijkstra dijkstra(String codigoOrigen, String codigoDestino, boolean b);
 }

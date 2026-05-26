@@ -1,6 +1,7 @@
 package tads;
 
 import dominio.CentroLogistico;
+import dominio.TuplaDijkstra;
 
 public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
 
@@ -83,5 +84,125 @@ public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
         int posDestino = obtenerPos(codigoDestino);
         return matAdy[posOrigen][posDestino].isExiste();
     }
+
+
+    //DIJKSTRA: FUNCIONALIDADES 12 Y 13
+
+    public TuplaDijkstra dijkstra (String cOrigen, String cDestino, boolean esDistancia) {
+
+
+        int posOrigen= obtenerPos(cOrigen);
+
+        int posDestino= obtenerPos(cDestino);
+
+        //1 - Inicializar estructuras
+
+        boolean[] visitados = new boolean [tope];
+        int[] costos = new int[tope];
+        CentroLogistico[] anteriores = new CentroLogistico[tope];
+
+            //Inicializo posiciones del array de costos en MAX_VALUE
+        for (int i = 0; i < tope; i++) {
+            costos[i] = Integer.MAX_VALUE;
+        }
+
+        //2 - Marcar origen con distancia 0
+
+        costos[posOrigen]=0;
+
+        // 3- Loop x cant de vértices
+
+        for (int i = 0; i < cantidad ; i++) {
+
+            //3.1 - Obtener vertice no visitado de menor costo
+
+            int pos=obtenerSiguienteVerticeNoVisitadoDeMenorCosto(costos, visitados);
+
+                //Evalúo si existe un camino
+            if(pos != -1){
+
+            //3.2 - Visitarlo
+                visitados[pos] = true;
+
+            //3.3 - Evaluar si tengo que actualizar el costo de los adyacentes no visitados
+
+                for (int j = 0; j < tope; j++) {
+
+                    if (matAdy[pos][j].isExiste() && !visitados[j]){
+
+                        //según busquemos costo mínimo por tiempo o distancia, será lo que sumemos
+                        int costoASumar = esDistancia ? matAdy[pos][j].getDistancia(): matAdy[pos][j].getTiempo();
+
+                        int costoNuevo= costos[pos] + costoASumar;
+
+                        if(costoNuevo < costos[j]){
+                            costos[j] =costoNuevo;
+                            anteriores[j] = vertices[pos]; //el array es de centros log
+
+                        }
+                    }
+                }
+            }
+        }
+
+        // Si el costo al destino sigue siendo infinito, no hay camino posible
+        if (costos[posDestino] == Integer.MAX_VALUE) {
+            // Retornamos tupla flag
+            return new TuplaDijkstra(-1, "");
+        }
+
+        // Si llegó acá, es porque hay camino.
+        //ARMAMOS EL CAMINO DESDE DESTINO A ORIGEN
+
+        //Usamos lista auxiliar
+       Lista<CentroLogistico> lista = new ListaDesordenadaImpl<>();
+        lista.agregar(obtenerCentroLogisticoXCodigo(cDestino));
+
+        CentroLogistico clAux = anteriores[posDestino];
+        int posAux=0;
+
+        while (clAux != null){
+            lista.agregar(clAux);
+            posAux= obtenerPos(clAux.getCodigo());
+            clAux=anteriores[posAux];
+
+        }
+
+        //Retornamos  tupla con los resultados
+        return new TuplaDijkstra(costos[posDestino], lista.serializar("|"));
+    }
+
+    private CentroLogistico obtenerCentroLogisticoXCodigo(String codigo) {
+
+        for (int i = 0; i < cantidad; i++) {
+
+            if(vertices[i].getCodigo().equals(codigo)){
+
+                return vertices[i];
+            }
+        }
+
+        return null;
+    }
+
+
+
+    private int obtenerSiguienteVerticeNoVisitadoDeMenorCosto (int[] costos, boolean[] visitados){
+        int pos = -1;
+        int min = Integer.MAX_VALUE;
+        for (int i = 0; i < tope; i++) {
+
+            if(!visitados[i] && costos[i] < min){
+
+                min = costos[i];
+                pos = i;
+
+            }
+        }
+        return pos;
+    }
+
+
+
 
 }
