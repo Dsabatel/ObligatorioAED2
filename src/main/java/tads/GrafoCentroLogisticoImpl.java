@@ -68,7 +68,7 @@ public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
         return obtenerPos(codigo) != -1;
     }
 
-    // PRE: existeVertice(codigoOrigen) && existeVertice(codigoDestino) && !existeArista(codigoOrigen, codigoDestino)
+    // PRE: existeVertice(codigoOrigen) && existeVertice(codigoDestino) && !existeConexion(codigoOrigen, codigoDestino)
     public void agregarConexion(String codigoOrigen, String codigoDestino, int distancia, int tiempo) {
         int posOrigen = obtenerPos(codigoOrigen);
         int posDestino = obtenerPos(codigoDestino);
@@ -84,4 +84,31 @@ public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
         return matAdy[posOrigen][posDestino].isExiste();
     }
 
+    public Lista<CentroLogistico> bfsPorCantidadDeConexiones(String codigoOrigen, int cantidad) {
+        int inicio = obtenerPos(codigoOrigen);
+        boolean[] visitados = new boolean[tope];
+        Lista<CentroLogistico> resultado = new ListaOrdenadaImpl<>();
+
+        Cola<TuplaBFS> cola = new ColaImpl<>();
+        cola.encolar(new TuplaBFS(inicio, 0));
+        visitados[inicio] = true;
+
+        while (!cola.esVacia()) {
+            TuplaBFS tupla = cola.desencolar();
+            int pos = tupla.getPos();
+            int nivel = tupla.getNivel();
+
+            resultado.agregar(vertices[pos]);
+
+            if (nivel < cantidad) {
+                for (int j = 0; j < tope; j++) {
+                    if (matAdy[pos][j].isExiste() && !visitados[j]) {
+                        visitados[j] = true;
+                        cola.encolar(new TuplaBFS(j, nivel + 1));
+                    }
+                }
+            }
+        }
+        return resultado;
+    }
 }
