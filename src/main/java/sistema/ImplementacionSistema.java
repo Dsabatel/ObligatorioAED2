@@ -188,7 +188,7 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.ok();
     }
 
-    //11- Red de centros logísticos por cantidad de conexiones
+
     @Override
     public Retorno redCentrosPorCantidadDeConexiones(String codigoOrigen, int cantidad) {
         if(cantidad < 0) {
@@ -202,14 +202,78 @@ public class ImplementacionSistema implements Sistema {
         }
         return Retorno.ok(grafoCentroLogistico.bfsPorCantidadDeConexiones(codigoOrigen, cantidad).serializar("|"));
     }
-
+    //12- Viaje de costo mínimo en distancia
     @Override
     public Retorno viajeCostoMinimoDistancia(String codigoOrigen, String codigoDestino) {
-        return Retorno.noImplementada();
+
+        if(!parametrosValidos(codigoOrigen)){
+
+            return Retorno.error1("Parámetro codigoOrigen inválido.");
+        }
+
+        if(!parametrosValidos(codigoDestino)){
+
+            return Retorno.error1("Parámetro codigoDestino inválido.");
+        }
+
+        if(!grafoCentroLogistico.existeCentroLogistico(codigoOrigen)){
+
+            return Retorno.error2("No existe el centro logístico de origen.");
+        }
+
+        if(!grafoCentroLogistico.existeCentroLogistico(codigoDestino)){
+
+            return Retorno.error3("No existe el centro logístico de destino.");
+        }
+
+        TuplaDijkstra tuplaRet= grafoCentroLogistico.dijkstra(codigoOrigen, codigoDestino, true);
+
+        if (tuplaRet.getValor()== -1){
+
+            return Retorno.error4("No existe camino entre el origen y el destino.");
+
+        }
+
+
+        return Retorno.ok(tuplaRet.getValor(), tuplaRet.getCamino());
     }
 
+
+
+    //13- Viaje de costo mínimo en tiempo
     @Override
     public Retorno viajeCostoMinimoTiempo(String codigoOrigen, String codigoDestino) {
-        return Retorno.noImplementada();
+
+        if(!parametrosValidos(codigoOrigen)){
+
+            return Retorno.error1("Parámetro codigoOrigen inválido.");
+        }
+
+        if(!parametrosValidos(codigoDestino)){
+
+            return Retorno.error1("Parámetro codigoDestino inválido.");
+        }
+
+        if(!grafoCentroLogistico.existeCentroLogistico(codigoOrigen)){
+
+            return Retorno.error2("No existe el centro logístico de origen.");
+        }
+
+        if(!grafoCentroLogistico.existeCentroLogistico(codigoDestino)){
+
+            return Retorno.error3("No existe el centro logístico de destino.");
+        }
+
+        TuplaDijkstra tuplaRet= grafoCentroLogistico.dijkstra(codigoOrigen, codigoDestino, false);
+
+        if (tuplaRet.getValor()== -1){
+
+            return Retorno.error4("No existe camino entre el origen y el destino.");
+
+        }
+
+
+        return Retorno.ok(tuplaRet.getValor(), tuplaRet.getCamino());
+
     }
 }
