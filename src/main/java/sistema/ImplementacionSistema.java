@@ -191,7 +191,16 @@ public class ImplementacionSistema implements Sistema {
 
     @Override
     public Retorno redCentrosPorCantidadDeConexiones(String codigoOrigen, int cantidad) {
-        return Retorno.noImplementada();
+        if(cantidad < 0) {
+            return Retorno.error1("Cantidad no puede ser menor que cero.");
+        }
+        if(!parametrosValidos(codigoOrigen)) {
+            return Retorno.error2("Código de origen inválido.");
+        }
+        if(!grafoCentroLogistico.existeCentroLogistico(codigoOrigen)) {
+            return Retorno.error3("Centro logístico no válido.");
+        }
+        return Retorno.ok(grafoCentroLogistico.bfsPorCantidadDeConexiones(codigoOrigen, cantidad).serializar("|"));
     }
     //12- Viaje de costo mínimo en distancia
     @Override
