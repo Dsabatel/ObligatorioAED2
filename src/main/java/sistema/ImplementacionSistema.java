@@ -188,7 +188,7 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.ok();
     }
 
-
+    //11- Red de centros logísticos por cantidad de conexiones
     @Override
     public Retorno redCentrosPorCantidadDeConexiones(String codigoOrigen, int cantidad) {
         if(cantidad < 0) {
