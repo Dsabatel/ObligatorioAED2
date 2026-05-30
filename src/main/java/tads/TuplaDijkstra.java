@@ -1,4 +1,4 @@
-package dominio;
+package tads;
 
 public class TuplaDijkstra {
 

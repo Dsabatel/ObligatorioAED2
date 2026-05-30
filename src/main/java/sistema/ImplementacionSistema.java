@@ -4,8 +4,6 @@ import dominio.*;
 import interfaz.*;
 import tads.*;
 
-import java.util.Iterator;
-
 public class ImplementacionSistema implements Sistema {
     // Estructuras
     ABB<Mercaderia> mercaderiasXId;

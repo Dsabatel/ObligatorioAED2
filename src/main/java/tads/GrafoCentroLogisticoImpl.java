@@ -1,7 +1,6 @@
 package tads;
 
 import dominio.CentroLogistico;
-import dominio.TuplaDijkstra;
 
 public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
 
@@ -85,9 +84,7 @@ public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
         return matAdy[posOrigen][posDestino].isExiste();
     }
 
-
     //DIJKSTRA: FUNCIONALIDADES 12 Y 13
-
     public TuplaDijkstra dijkstra (String cOrigen, String cDestino, boolean esDistancia) {
 
 
@@ -185,8 +182,6 @@ public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
         return null;
     }
 
-
-
     private int obtenerSiguienteVerticeNoVisitadoDeMenorCosto (int[] costos, boolean[] visitados){
         int pos = -1;
         int min = Integer.MAX_VALUE;
@@ -201,9 +196,6 @@ public class GrafoCentroLogisticoImpl implements GrafoCentroLogistico {
         }
         return pos;
     }
-
-
-
 
     public Lista<CentroLogistico> bfsPorCantidadDeConexiones(String codigoOrigen, int cantidad) {
         int inicio = obtenerPos(codigoOrigen);
