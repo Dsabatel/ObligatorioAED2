@@ -5,6 +5,9 @@ import interfaz.*;
 import tads.*;
 
 public class ImplementacionSistema implements Sistema {
+    // Hugo Lavecchia - 284244
+    // Diego Sabatel - 307487
+
     // Estructuras
     ABB<Mercaderia> mercaderiasXId;
     ABB<WrapperMercaderia> mercaderiasXCodigo;
